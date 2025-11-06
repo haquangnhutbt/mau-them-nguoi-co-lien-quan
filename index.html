@@ -1,0 +1,129 @@
+<h4>Người chứng kiến (từ 02 người trở lên)</h4>
+
+<!-- ===== BẢNG CÁ NHÂN ===== -->
+<div id="dsCaNhan4" style="display:none;"></div>
+<button id="themcanhan4" type="button">
+  + Nếu làm việc từ 02 người trở lên thì nhấn vào đây
+</button>
+
+<script>
+const nckcn4 = document.getElementById('dsCaNhan4');
+const themcanhan4 = document.getElementById('themcanhan4');
+
+// Dữ liệu xã theo tỉnh (mẫu)
+const dsXaTheoTinh = {
+  "tỉnh Vĩnh Long": ["xã Đồng Khởi", "xã Mỏ Cày"],
+  "tỉnh Cà Mau": ["xã Hòa Thành", "xã Trần Phán"]
+};
+
+// Hàm cập nhật xã
+function capNhatXa(selectTinh) {
+  const tinh = selectTinh.value;
+  const divCha = selectTinh.closest('.nhomckcn4');
+  const xaSelect = divCha.querySelector('.xa');
+  xaSelect.innerHTML = '<option value="">--Chọn xã/phường--</option>';
+  if (dsXaTheoTinh[tinh]) {
+    dsXaTheoTinh[tinh].forEach(xa => {
+      const opt = document.createElement('option');
+      opt.value = xa;
+      opt.textContent = xa;
+      xaSelect.appendChild(opt);
+    });
+  }
+}
+
+// Khi nhấn nút thêm
+themcanhan4.onclick = function () {
+  nckcn4.style.display = 'block';
+
+  const div = document.createElement('div');
+  div.className = 'nhomckcn4';
+  div.style.border = '1px solid #ccc';
+  div.style.padding = '10px';
+  div.style.margin = '10px 0';
+  div.innerHTML = `
+    <label>Họ và tên: <input name="hoTen" style="width:50%;height:40px;"></label>
+
+    <label>Giới tính:
+      <select name="gioiTinh" style="width: 20%;height: 40px;">
+        <option value="Nam">Nam</option>
+        <option value="Nữ">Nữ</option>
+      </select>
+    </label>
+
+    <h3>Ngày, tháng, năm sinh:
+      <select name="ngaySinh" style="width: 10%;height: 40px;"><option value="">Ngày</option></select>
+      <select name="thangSinh" style="width: 10%;height: 40px;"><option value="">Tháng</option></select>
+      <select name="namSinh" style="width: 15%;height: 40px;"><option value="">Năm</option></select>
+    </h3>
+
+    <label>Quốc tịch:
+      <input name="quocTich" value="Việt Nam" style="width: 25%;height: 40px;">
+    </label>
+
+    <label>Nghề nghiệp: <input name="ngheNghiep" style="width:50%;height:40px;"></label>
+
+    <label>Nơi ở hiện tại:</label>
+    <div>
+      <label>1. Chọn tỉnh</label>
+      <select class="tinh" name="tinh" onchange="capNhatXa(this)">
+        <option value="">--Chọn tỉnh/thành phố--</option>
+        <option value="tỉnh Vĩnh Long">tỉnh Vĩnh Long</option>
+        <option value="tỉnh Cà Mau">tỉnh Cà Mau</option>
+      </select>
+
+      <label>2. Chọn xã</label>
+      <select name="xa" class="xa"><option value="">--Chọn xã--</option></select>
+
+      <label>3. Địa chỉ chi tiết</label>
+      <input name="diaChi" style="width:100%;height:40px;">
+    </div>
+
+    <label>Số định danh cá nhân/Hộ chiếu:
+      <input name="soDinhDanh" style="width:25%;height:40px;">
+    </label>
+
+    <h3>Ngày, tháng, năm cấp:
+      <select name="ngayCap" style="width:10%;height:40px;"><option value="">Ngày</option></select>
+      <select name="thangCap" style="width:10%;height:40px;"><option value="">Tháng</option></select>
+      <select name="namCap" style="width:15%;height:40px;"><option value="">Năm</option></select>
+    </h3>
+
+    <label>Nơi cấp:
+      <select name="noiCap" style="width:55%;height:40px;">
+        <option value="">--Chọn nơi cấp--</option>
+        <option value="Bộ Công an">Bộ Công an</option>
+        <option value="Cục Cảnh sát QLHC về TTXH">Cục Cảnh sát QLHC về TTXH</option>
+      </select>
+    </label>
+
+    <div><button class="xoa" style="background:red;color:white;">Xóa</button></div>
+  `;
+
+  nckcn4.appendChild(div);
+
+  // 🟢 Tạo option ngày/tháng/năm sinh
+  const selectngaySinh = div.querySelector("[name='ngaySinh']");
+  const selectthangSinh = div.querySelector("[name='thangSinh']");
+  const selectnamSinh = div.querySelector("[name='namSinh']");
+  for (let i = 1; i <= 31; i++) selectngaySinh.add(new Option(i.toString().padStart(2, '0')));
+  for (let i = 1; i <= 12; i++) selectthangSinh.add(new Option(i.toString().padStart(2, '0')));
+  for (let i = 1945; i <= 2040; i++) selectnamSinh.add(new Option(i));
+
+  // 🟢 Tạo option ngày/tháng/năm cấp
+  const selectngayCap = div.querySelector("[name='ngayCap']");
+  const selectthangCap = div.querySelector("[name='thangCap']");
+  const selectnamCap = div.querySelector("[name='namCap']");
+  for (let i = 1; i <= 31; i++) selectngayCap.add(new Option(i.toString().padStart(2, '0')));
+  for (let i = 1; i <= 12; i++) selectthangCap.add(new Option(i.toString().padStart(2, '0')));
+  for (let i = 2020; i <= 2040; i++) selectnamCap.add(new Option(i));
+};
+
+// 🗑️ Xóa nhóm cá nhân
+nckcn4.addEventListener('click', function(e) {
+  if (e.target.classList.contains('xoa')) {
+    e.target.closest('.nhomckcn4').remove();
+    if (nckcn4.children.length === 0) nckcn4.style.display = 'none';
+  }
+});
+</script>
